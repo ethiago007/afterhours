@@ -1,122 +1,45 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// src/App.jsx
+import { useRef, useState } from "react";
+import Splash from "./Splash/Splash";
+import CountdownBox from "./Hero/CountdownBox";
+import Hero1 from "./Hero/Hero1";
+import Hero2 from "./Hero/Hero2";
+import Hero3 from "./Hero/Hero3";
+import Hero4 from "./Hero/Hero4";
+import Hero5 from "./Hero/Hero5";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [splashPhase, setSplashPhase] = useState("intro");
+  const musicRef = useRef(null);
+  const hasEntered = splashPhase === "finished";
+
+  function playMusic() {
+    musicRef.current?.play().catch(() => {
+      // The site can still open if playback fails.
+    });
+  }
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <audio ref={musicRef} src={`${import.meta.env.BASE_URL}OGBA.mp3`} preload="none" />
+      {!hasEntered && (
+        <Splash
+          onEnter={playMusic}
+          onReveal={() => setSplashPhase((phase) => phase === "intro" ? "revealing" : phase)}
+          onFinish={() => setSplashPhase("finished")}
+        />
+      )}
+      <Hero1 isRevealed={splashPhase !== "intro"} />
+      <Hero2 isRevealed={hasEntered}>
+        <div className="flex justify-center" inert={!hasEntered}>
+          <CountdownBox className="relative z-20" isRevealed={hasEntered} />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </Hero2>
+      <Hero3 />
+      <Hero4 />
+      <Hero5 />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

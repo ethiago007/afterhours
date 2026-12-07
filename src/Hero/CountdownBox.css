@@ -1,0 +1,143 @@
+.countdown {
+  display: flow-root;
+  container-type: inline-size;
+  inline-size: min(84%, 37.5rem);
+}
+
+.countdown__panel {
+  margin-block-start: -25cqi;
+  padding: 5cqi 10cqi;
+  background: var(--color-ah-red);
+  color: var(--color-ah-white);
+  text-align: center;
+}
+
+.countdown__hourglass {
+  --hourglass-image: url("/countdownlogo.png");
+  --sand-color: #b01018;
+  position: relative;
+  display: block;
+  inline-size: clamp(1.375rem, 5cqi, 1.75rem);
+  aspect-ratio: 36 / 120;
+  margin-inline: auto;
+  background: var(--hourglass-image) center / 100% 100% no-repeat;
+}
+
+.countdown__sand {
+  position: absolute;
+  inset: 2px;
+  mask: var(--hourglass-image) center / 100% 100% no-repeat;
+}
+
+.countdown__sand::before,
+.countdown__sand::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 50%;
+  background: var(--sand-color);
+  transform-origin: bottom;
+  content: "";
+}
+
+.countdown__sand::before {
+  inset-block-start: 0;
+  transform: scaleY(var(--sand-remaining));
+}
+
+.countdown__sand::after {
+  inset-block-end: 0;
+  transform: scaleY(calc(1 - var(--sand-remaining)));
+}
+
+.countdown__sand-stream {
+  position: absolute;
+  inset-block: 50% 0;
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  background: var(--sand-color);
+}
+
+.countdown__label {
+  margin-block-start: 3.5cqi;
+  font: 700 max(0.75rem, 4cqi) / 1.25 var(--font-ibm-plex-mono);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.countdown__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  block-size: calc(97 * 100cqi / 600);
+  font: 700 clamp(2.5rem, 16cqi, 6rem) / 1.25 "Formula Condensed", "PP Formula Condensed", var(--font-display);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.countdown__time > span + span::before {
+  display: inline-block;
+  inline-size: 0.15em;
+  block-size: 0.15em;
+  margin-inline-end: 0.08em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 -0.3375em currentColor;
+  content: "";
+}
+
+.countdown__tickets {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: clamp(7rem, calc(220 * 100cqi / 600), 100%);
+  min-block-size: max(2.375rem, calc(56 * 100cqi / 600));
+  margin-block-start: 4cqi;
+  margin-inline: auto;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 1px;
+  background: rgb(0 0 0 / 50%);
+  font: 700 clamp(0.625rem, calc(16 * 100cqi / 600), 1rem) / 1 var(--font-ibm-plex-mono);
+  text-transform: uppercase;
+}
+
+.countdown__tickets[href]:hover {
+  background: rgb(0 0 0 / 65%);
+}
+
+.countdown__tickets:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (width >= 64rem) {
+  .countdown {
+    inline-size: min(46.875%, 37.5rem, max(23rem, 76svh));
+  }
+}
+
+@media (height < 36rem) {
+  .countdown__panel {
+    margin-block-start: -10cqi;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .countdown__sand::before,
+  .countdown__sand::after {
+    transition: transform 1s linear;
+  }
+
+  .countdown__sand-stream {
+    background: repeating-linear-gradient(var(--sand-color) 0 2px, transparent 2px 4px);
+    animation: countdown-sand-flow 450ms linear infinite;
+  }
+}
+
+@keyframes countdown-sand-flow {
+  to {
+    background-position-y: 4px;
+  }
+}
