@@ -6,19 +6,42 @@ const hourglassDurationMs = 3750;
 const reducedHourglassDurationMs = 650;
 const exitDurationMs = 450;
 
+// While the splash is up the page behind it must not scroll,
+// otherwise people can scroll first and land mid-site after pressing the button.
+function setScrollLocked(locked) {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+  document.body.style.overflow = locked ? "hidden" : "";
+}
+
 export default function Splash({ onEnter, onReveal, onFinish }) {
   const [hourglassDuration, setHourglassDuration] = useState(null);
   const isEntering = hourglassDuration !== null;
   const finish = useEffectEvent(() => onFinish?.());
 
   useEffect(() => {
+    const previousRestoration = history.scrollRestoration;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    setScrollLocked(true);
+
+    return () => {
+      setScrollLocked(false);
+      if ("scrollRestoration" in history) history.scrollRestoration = previousRestoration;
+    };
+  }, []);
+
+  useEffect(() => {
     if (hourglassDuration === null) return;
 
-    const timeout = window.setTimeout(() => finish(), hourglassDuration + exitDurationMs);
+    const timeout = window.setTimeout(() => {
+      setScrollLocked(false);
+      finish();
+    }, hourglassDuration + exitDurationMs);
     return () => window.clearTimeout(timeout);
   }, [hourglassDuration]);
 
   function enterSite() {
+    window.scrollTo(0, 0);
     onEnter?.();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setHourglassDuration(reduceMotion ? reducedHourglassDurationMs : hourglassDurationMs);
@@ -34,16 +57,27 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
     <div
       className={`splash splash--${isEntering ? "entering" : "idle"}`}
       onAnimationStart={handleAnimationStart}
-      style={isEntering ? {
-        "--splash-hourglass-duration": `${hourglassDuration}ms`,
-        "--splash-exit-duration": `${exitDurationMs}ms`,
-      } : undefined}
+      style={{
+        touchAction: "none",
+        ...(isEntering && {
+          "--splash-hourglass-duration": `${hourglassDuration}ms`,
+          "--splash-exit-duration": `${exitDurationMs}ms`,
+        }),
+      }}
     >
       <span className="sr-only" role="status">
         {isEntering && "Entering After Hours"}
       </span>
       <div className="splash__scene">
-        <img className="splash__background" src={`${assets}splashpagebg.png`} alt="" />
+        <img
+          className="splash__background"
+          src={`${assets}splashpagebg-1920.webp`}
+          srcSet={`${assets}splashpagebg-1280.webp 1280w, ${assets}splashpagebg-1920.webp 1920w, ${assets}splashpagebg-2560.webp 2560w`}
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
+          alt=""
+        />
 
         {!isEntering ? (
           <div className="splash__content">
@@ -58,7 +92,7 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
                 <span>we have</span>
               </span>{" "}
               <span className="splash__line">our</span>{" "}
-              <img className="splash__rhythm" src={`${assets}Rhythm..png`} alt="Rhythm." />
+              <img className="splash__rhythm" src={`${assets}Rhythm..webp`} decoding="async" alt="Rhythm." />
             </h1>
             <button
               className="splash__enter"

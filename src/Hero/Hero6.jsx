@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import lifeHappens from "../assets/After-Dark.svg";
-import x from "../assets/bi_twitter-x.png";
-import tiktok from "../assets/akar-icons_tiktok-fill.png";
-import whatsapp from "../assets/akar-icons_whatsapp-fill.png";
-import instagram from "../assets/ant-design_instagram-filled.png";
-import snapchat from "../assets/akar-icons_snapchat-fill.png";
+import x from "../assets/bi_twitter-x.webp";
+import tiktok from "../assets/akar-icons_tiktok-fill.webp";
+import whatsapp from "../assets/akar-icons_whatsapp-fill.webp";
+import instagram from "../assets/ant-design_instagram-filled.webp";
+import snapchat from "../assets/akar-icons_snapchat-fill.webp";
 
 const exploreLinks = [
   { label: "ABOUT US", href: "https://Harpen.in/after-hours" },

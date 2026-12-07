@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import PulseDot from "../Components/PulseDot";
 import frequencyHeading from "../assets/Frequency.svg"; 
-import FEEL from "../assets/feel.png";
-import UNFILTERED from "../assets/unfiltered.png";
-import FIND from "../assets/find.png";
+import FEEL from "../assets/feel.webp";
+import UNFILTERED from "../assets/unfiltered.webp";
+import FIND from "../assets/find.webp";
 
 const cards = [
   { src: FEEL },
@@ -36,18 +36,22 @@ export default function Hero4() {
         <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-7 md:overflow-visible">
           {cards.map((card) => (
             <motion.li
-              key={card.label}
+              key={card.src}
               className="group relative aspect-[375/570] min-w-[78%] snap-center overflow-hidden border border-[#525252] md:min-w-0"
             >
               <img
                 src={card.src}
+                loading="lazy"
+                decoding="async"
                 alt=""
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[158px] bg-gradient-to-t from-black/70 to-transparent" />
-              <p className="absolute bottom-7 left-5 w-[110px] text-justify font-['IBM_Plex_Mono',ui-monospace,monospace] text-base font-bold leading-[1.15] text-white">
-                {card.label}
-              </p>
+              {card.label && (
+                <p className="absolute bottom-7 left-5 w-[110px] text-justify font-['IBM_Plex_Mono',ui-monospace,monospace] text-base font-bold leading-[1.15] text-white">
+                  {card.label}
+                </p>
+              )}
             </motion.li>
           ))}
         </ul>

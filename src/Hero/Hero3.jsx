@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
-import hourG from "../assets/Union.png";
-import hero3ph from "../assets/hero3bg.png";
-import calendar from "../assets/bi_calendar2-date-fill.png";
-import location from "../assets/boxicons_location-alt-filled.png";
-import time from "../assets/famicons_time-sharp.png";
-import right from "../assets/akar-icons_arrow-up-right.png";
+import { motion } from "motion/react";
+import hourG from "../assets/Union.webp";
+import hero3ph from "../assets/hero3bg.webp";
+import calendar from "../assets/bi_calendar2-date-fill.webp";
+import location from "../assets/boxicons_location-alt-filled.webp";
+import time from "../assets/famicons_time-sharp.webp";
+import right from "../assets/akar-icons_arrow-up-right.webp";
 import PulseDot from "../Components/PulseDot";
 
 const content = {
@@ -61,6 +61,8 @@ export default function Hero3() {
           <div className="h-[450px] overflow-hidden md:absolute md:inset-0 md:h-full">
             <motion.img
               src={hero3ph}
+              loading="lazy"
+              decoding="async"
               alt="Guests at an After Hours night in red-tinted sunglasses"
               className="h-full w-full object-cover object-[center_31%]"
               initial={{ scale: 1.06 }}

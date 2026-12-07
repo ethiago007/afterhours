@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import right from "../assets/teeth.png";
+import { motion } from "motion/react";
+import right from "../assets/teeth.webp";
 
 export default function Hero5() {
   return (
@@ -32,6 +32,8 @@ export default function Hero5() {
       <div className="h-[420px] md:h-auto">
         <img
           src={right}
+          loading="lazy"
+          decoding="async"
           alt="Guest smiling in red sunglasses at an After Hours night"
           className="h-full w-full object-cover"
         />

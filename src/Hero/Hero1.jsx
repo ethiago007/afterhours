@@ -17,7 +17,11 @@ export default function Hero1({ isRevealed = true }) {
       className="experience"
     >
       <motion.img
-        src={`${assets}herosectionimage.png`}
+        src={`${assets}herosectionimage-1920.webp`}
+        srcSet={`${assets}herosectionimage-1280.webp 1280w, ${assets}herosectionimage-1920.webp 1920w, ${assets}herosectionimage-2560.webp 2560w`}
+        sizes="100vw"
+        fetchPriority="high"
+        decoding="async"
         alt=""
         width={3840}
         height={2706}
@@ -36,7 +40,7 @@ export default function Hero1({ isRevealed = true }) {
           transition={{ duration: reduceMotion ? 0 : logoFadeDuration, ease: "easeOut" }}
         >
           <img
-            src={`${assets}logo.png`}
+            src={`${assets}logo.webp`}
             alt="After Hours"
             width={546}
             height={117}

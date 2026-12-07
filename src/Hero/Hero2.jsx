@@ -9,37 +9,37 @@ const assets = import.meta.env.BASE_URL;
 const SLIDES = [
   {
     id: "reason",
-    photo: "1.png",
+    photo: "1.webp",
     label: "The reason we exist",
     headline: "We were never\nmade to fit the",
     headlineLabel: "We were never made to fit the routine.",
-    artwork: { file: "Routine.png", width: 1006, height: 360 },
+    artwork: { file: "Routine.webp", width: 1006, height: 360 },
   },
   {
     id: "sound",
-    photo: "2.png",
+    photo: "2.webp",
     label: "The sound",
     headline: "Feel every .",
     headlineLabel: "Feel every frequency.",
-    artwork: { file: "Frequency.png", width: 1597, height: 470 },
+    artwork: { file: "Frequency.webp", width: 1597, height: 470 },
     description: "From underground sounds to familiar favourites. The music sets the tone, you bring the energy.",
   },
   {
     id: "people",
-    photo: "3.png",
+    photo: "3.webp",
     label: "The people",
     headline: "Your people",
     headlineLabel: "Find your people",
-    artwork: { file: "Find.png", width: 683, height: 472 },
+    artwork: { file: "Find.webp", width: 683, height: 472 },
     description: "Strangers become familiar faces. Connections happen without an introduction.",
   },
   {
     id: "freedom",
-    photo: "4.png",
+    photo: "4.webp",
     label: "The freedom",
     headline: "Come as you",
     headlineLabel: "Come as you are",
-    artwork: { file: "Are.png", width: 821, height: 424 },
+    artwork: { file: "Are.webp", width: 821, height: 424 },
     description: "Express yourself. Own your energy. Leave the expectations outside.",
   },
 ];
@@ -185,6 +185,7 @@ export default function Hero2({ children, isRevealed = true }) {
               </span>
               <motion.img
                 src={`${assets}carousel/${slide.artwork.file}`}
+                decoding="async"
                 alt=""
                 width={slide.artwork.width}
                 height={slide.artwork.height}
@@ -236,7 +237,7 @@ export default function Hero2({ children, isRevealed = true }) {
                   disabled={!isPreview}
                   onClick={() => setPosition(slidePosition)}
                 >
-                  <img src={`${assets}carousel/${photo}`} alt="" className="story__carousel-image" />
+                  <img src={`${assets}carousel/${photo}`} decoding="async" alt="" className="story__carousel-image" />
                 </button>
               );
             })}
