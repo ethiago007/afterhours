@@ -1,1 +1,70 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Anton";
+  src: url("./assets/anton-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./assets/ibm-plex-mono-regular-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./assets/ibm-plex-mono-bold-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-ibm-plex-mono: "IBM Plex Mono", monospace;
+  --color-ah-white: #FFFFFF;
+  --color-ah-grey: #D9D9D9;
+  --color-ah-red: #EB1919;
+  --color-ah-black: #050505;
+}
+
+:any-link,
+button:enabled {
+  cursor: pointer;
+}
+
+@media (any-pointer: fine) and (any-hover: hover) and (forced-colors: none) {
+  :root {
+    --cursor-idle: url("./assets/cursors/red.png");
+    --cursor-action: url("./assets/cursors/red-filled.png");
+    cursor: var(--cursor-idle) 16 16, auto;
+  }
+
+  [data-cursor-color="white"] {
+    --cursor-idle: url("./assets/cursors/white.png");
+    --cursor-action: url("./assets/cursors/white-filled.png");
+    cursor: var(--cursor-idle) 16 16, auto;
+  }
+
+  :any-link,
+  button:enabled {
+    cursor: var(--cursor-action) 16 16, pointer;
+  }
+
+  button:disabled {
+    cursor: inherit;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
