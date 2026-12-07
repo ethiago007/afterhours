@@ -20,7 +20,7 @@ export default function Hero5() {
         </div>
 
         <motion.a
-          href="#waitlist"
+          href="https://Harpen.in/after-hours"
           className="flex items-center justify-center bg-[#eb1919] p-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-sm font-bold uppercase leading-[1.2] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eb1919]"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}

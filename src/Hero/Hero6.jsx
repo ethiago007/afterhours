@@ -7,17 +7,17 @@ import instagram from "../assets/ant-design_instagram-filled.png";
 import snapchat from "../assets/akar-icons_snapchat-fill.png";
 
 const exploreLinks = [
-  { label: "ABOUT US", href: "#about" },
-  { label: "UPCOMING EVENTS", href: "#events" },
-  { label: "THE COMMUNITY", href: "#community" },
+  { label: "ABOUT US", href: "https://Harpen.in/after-hours" },
+  { label: "UPCOMING EVENTS", href: "https://Harpen.in/after-hours" },
+  { label: "THE COMMUNITY", href: "https://chat.whatsapp.com/LxqTr5jtYgx5y7YveI4c4S?s=cl&p=i&iam=2" },
 ];
 
 const socials = [
-  { name: "Snapchat", href: "#", src: snapchat },
-  { name: "Instagram", href: "#", src: instagram },
-  { name: "X", href: "#", src: x },
-  { name: "WhatsApp", href: "#", src: whatsapp },
-  { name: "TikTok", href: "#", src: tiktok },
+  { name: "Snapchat", href: "https://snapchat.com/t/awri5cm5", src: snapchat },
+  { name: "Instagram", href: "https://www.instagram.com/reel/DgkVW59ocV_/?avpt=MXcybjBwcThycThxaQ==", src: instagram },
+  { name: "X", href: "https://x.com/aftr_hours8?s=11", src: x },
+  { name: "WhatsApp", href: "https://chat.whatsapp.com/LxqTr5jtYgx5y7YveI4c4S?s=cl&p=i&iam=2", src: whatsapp },
+  { name: "TikTok", href: "https://www.tiktok.com/@aftr_hours8?_r=1&_t=ZS-9ByUjI20k5c", src: tiktok },
 ];
 
 const mono = "font-['IBM_Plex_Mono',ui-monospace,monospace]";

@@ -14,8 +14,8 @@ const content = {
   storyLight: "EVERY GREAT STORY STARTS SOMEWHERE.",
   storyBold: "OURS STARTS AFTER DARK.",
   buttons: [
-    { label: "VIEW", href: "#events", primary: true },
-    { label: "GET TICKETS", href: "#tickets", primary: false },
+    { label: "VIEW", href: "", primary: true },
+    { label: "GET TICKETS", href: "https://Harpen.in/after-hours", primary: false },
   ],
   details: [
     { icon: calendar, text: "19TH DEC. 2026" },
@@ -31,7 +31,6 @@ export default function Hero3() {
       className="bg-[#eb1919] pb-12 pt-10 text-white md:pb-[81px] md:pt-[69px]"
     >
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 md:gap-[72px] md:px-[50px]">
-        {/* Header row: title block on the left, big white light badge on the right */}
         <div className="relative flex flex-col md:flex-row md:items-center md:justify-between">
           <header className="flex flex-col items-center gap-6 text-center md:w-[372px] md:items-start md:gap-9 md:text-left">
             <img
@@ -50,7 +49,6 @@ export default function Hero3() {
             </div>
           </header>
 
-          {/* 84px badge on desktop, small one in the corner on mobile */}
           <div className="hidden md:block">
             <PulseDot size="xl" tone="white" />
           </div>
@@ -59,7 +57,6 @@ export default function Hero3() {
           </div>
         </div>
 
-        {/* Photo + details. Stacked on mobile, overlay bar on desktop */}
         <div className="flex flex-col gap-6 md:relative md:block md:h-[635px] md:gap-0 md:overflow-hidden">
           <div className="h-[450px] overflow-hidden md:absolute md:inset-0 md:h-full">
             <motion.img
