@@ -1,0 +1,298 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #000;
+}
+
+.splash--entering {
+  animation: splash-exit var(--splash-exit-duration) ease var(--splash-hourglass-duration) forwards;
+}
+
+.splash__scene {
+  --glitch-offset: clamp(5px, 0.85vw, 14px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.splash__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+}
+
+.splash__content {
+  position: absolute;
+  inset-block-start: 32.4%;
+  inset-inline-start: 50%;
+  width: min(57.6vw, 88.5svh);
+  translate: -50%;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.splash__headline {
+  position: relative;
+  width: 100%;
+  color: var(--color-ah-white);
+  font-family: var(--font-display);
+  font-size: 16.25cqw;
+  font-weight: 400;
+  line-height: 0.91;
+  text-transform: uppercase;
+}
+
+.splash__line {
+  --letter-scale: 0.915;
+  display: flex;
+  justify-content: space-between;
+  width: calc(100% / var(--letter-scale));
+  scale: var(--letter-scale) 1;
+  transform-origin: left;
+  white-space: nowrap;
+}
+
+.splash__line:nth-child(2) {
+  --letter-scale: 0.865;
+}
+
+.splash__rhythm {
+  position: absolute;
+  inset-block-start: 23.2cqw;
+  inset-inline-start: 20.5%;
+  width: 76%;
+  height: auto;
+  pointer-events: none;
+}
+
+.splash__enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  width: max(32.5cqw, 9rem);
+  min-height: max(7.45cqw, 2rem);
+  margin-block-start: 11.6cqw;
+  border: 1px solid rgb(255 255 255 / 80%);
+  background: rgb(235 25 25 / 50%);
+  color: var(--color-ah-white);
+  font: 600 max(2.3cqw, 0.625rem) / 1 var(--font-mono);
+  text-transform: uppercase;
+  transition: background-color 180ms ease;
+}
+
+.splash__enter:hover {
+  background-color: rgb(235 25 25 / 75%);
+}
+
+.splash__enter:focus-visible {
+  outline: 2px solid var(--color-ah-white);
+  outline-offset: 4px;
+}
+
+.splash__arrow {
+  font: 400 max(3.4cqw, 0.875rem) / 1 Arial, sans-serif;
+}
+
+.splash__hourglass {
+  --sand-delay: 600ms;
+  --sand-duration: max(0ms, calc(var(--splash-hourglass-duration) - var(--sand-delay) - 300ms));
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  inline-size: clamp(4.75rem, 11vw, 7rem);
+  max-inline-size: 23svh;
+  aspect-ratio: 7 / 15;
+  padding-block: 0.375rem;
+  border-block: 0.375rem solid var(--color-ah-white);
+  transform: skewX(-6deg);
+  filter:
+    drop-shadow(calc(-0.75 * var(--glitch-offset)) 0 rgb(235 25 25 / var(--glitch-opacity, 0)))
+    drop-shadow(0 0 0.85rem rgb(235 25 25 / 28%));
+  animation:
+    splash-hourglass-reveal 260ms ease 220ms both,
+    var(--hourglass-glitch, none);
+}
+
+.splash__hourglass-chamber {
+  position: relative;
+  justify-self: center;
+  inline-size: 72%;
+  background: var(--color-ah-white);
+}
+
+.splash__hourglass-chamber--upper {
+  clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);
+}
+
+.splash__hourglass-chamber--lower {
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+}
+
+.splash__hourglass-chamber::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ah-red);
+  transform-origin: bottom;
+}
+
+.splash__hourglass-chamber--lower::before {
+  scale: 1 0;
+}
+
+.splash__hourglass-chamber--lower::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  background: var(--color-ah-red);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash__scene::after,
+  .splash__hourglass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--glitch-opacity, 0);
+    background:
+      linear-gradient(90deg, transparent, rgb(235 25 25 / 45%), transparent)
+        0 34% / 100% 5px no-repeat,
+      linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent)
+        0 57% / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent, rgb(235 25 25 / 30%), transparent)
+        0 69% / 100% 8px no-repeat;
+  }
+
+  .splash__headline {
+    text-shadow: calc(-0.75 * var(--glitch-offset)) 0
+      rgb(235 25 25 / var(--glitch-opacity, 0));
+  }
+
+  .splash--idle .splash__scene {
+    animation: splash-glitch 3s step-end 350ms infinite;
+  }
+
+  .splash__enter {
+    animation: splash-enter-pulse 1.8s ease-in-out infinite;
+  }
+
+  .splash__hourglass {
+    --hourglass-glitch: splash-glitch 1.4s step-end 550ms infinite;
+  }
+
+  .splash__hourglass-chamber--upper::before {
+    animation: splash-sand-level var(--sand-duration) linear var(--sand-delay) reverse both;
+  }
+
+  .splash__hourglass-chamber--lower::before {
+    animation: splash-sand-level var(--sand-duration) linear var(--sand-delay) both;
+  }
+
+  .splash__hourglass-chamber--lower::after {
+    animation: splash-sand-stream var(--sand-duration) linear var(--sand-delay) both;
+  }
+}
+
+@keyframes splash-glitch {
+  0% {
+    translate: calc(-1 * var(--glitch-offset));
+    scale: 1.04;
+    --glitch-opacity: 0.95;
+  }
+
+  3% {
+    translate: var(--glitch-offset) -3px;
+    scale: 1.04;
+    --glitch-opacity: 0.65;
+  }
+
+  6% {
+    translate: calc(-0.5 * var(--glitch-offset)) 2px;
+    scale: 1.025;
+    --glitch-opacity: 0.85;
+  }
+
+  9%, 100% {
+    translate: none;
+    scale: none;
+    --glitch-opacity: 0;
+  }
+}
+
+@keyframes splash-enter-pulse {
+  0%, 100% {
+    scale: 1;
+    box-shadow: 0 0 0 0 rgb(235 25 25 / 0%);
+  }
+
+  50% {
+    scale: 1.06;
+    box-shadow: 0 0 20px 4px rgb(235 25 25 / 45%);
+  }
+}
+
+@keyframes splash-hourglass-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-sand-level {
+  from {
+    scale: 1 0;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes splash-sand-stream {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  4%, 95% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-exit {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .splash__background {
+    object-position: 30% center;
+  }
+
+  .splash__content {
+    inset-block-start: 50%;
+    width: min(88vw, 88svh);
+    translate: -50% -40%;
+  }
+
+  .splash__enter {
+    min-height: max(7.45cqw, 2.75rem);
+  }
+}
