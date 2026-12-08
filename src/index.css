@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ---------- Fonts ---------- */
 @font-face {
   font-family: "Anton";
   src: url("./assets/anton-latin.woff2") format("woff2");
@@ -24,15 +25,39 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Formula Condensed";
+  src: url("./assets/fonts/FormulaCondensed-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Estrella";
+  src: url("./assets/fonts/Estrella-Early.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Theme ---------- */
 @theme {
   --font-display: "Anton", sans-serif;
   --font-ibm-plex-mono: "IBM Plex Mono", monospace;
+  --font-formula: "Formula Condensed", sans-serif;
+  --font-estrella: "Estrella", sans-serif;
   --color-ah-white: #FFFFFF;
   --color-ah-grey: #D9D9D9;
   --color-ah-red: #EB1919;
   --color-ah-black: #050505;
 }
 
+html {
+  font-synthesis-weight: none;
+}
+
+/* ---------- Cursors ---------- */
 :any-link,
 button:enabled {
   cursor: pointer;
@@ -61,10 +86,17 @@ button:enabled {
   }
 }
 
+/* ---------- Animations ---------- */
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
 .animate-marquee {
   animation: marquee 20s linear infinite;
+}
+
+/* ---------- Desktop scaling ---------- */
+@media (min-width: 1024px) {
+  html { zoom: 0.85; }
 }
