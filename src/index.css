@@ -41,6 +41,12 @@ html {
   font-synthesis-weight: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:not(:has(.splash)) {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ---------- Cursors ---------- */
 :any-link,
 button:enabled {
