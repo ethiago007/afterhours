@@ -15,8 +15,8 @@ const content = {
   storyLight: "EVERY GREAT STORY STARTS SOMEWHERE.",
   storyBold: "OURS STARTS AFTER DARK.",
   buttons: [
-    { label: "VIEW", href: "", primary: true },
-    { label: "GET TICKETS", href: "https://Harpen.in/after-hours", primary: false },
+    { label: "GET TICKETS", href: "https://Harpen.in/after-hours", primary: true },
+    { label: "VIEW", href: `${import.meta.env.BASE_URL}events/the-pilot-episode.html`, ariaLabel: "View The Pilot Episode event details", primary: false },
   ],
   details: [
     { icon: calendar, text: "19TH DEC. 2026" },
@@ -98,19 +98,22 @@ export default function Hero3() {
               </ul>
             </div>
 
-            <div className="flex w-full gap-3 md:w-auto md:gap-5">
-              {content.buttons.map((b) => (
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center md:gap-5">
+              {content.buttons.map((button) => (
                 <motion.a
-                  key={b.label}
-                  href={b.href}
-                  className={`flex h-10.5 flex-1 items-center justify-center gap-4 border-[0.5px] border-white px-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:h-13.75 md:flex-none md:text-base ${
-                    b.primary ? "bg-[#eb1919]" : "bg-[rgba(5,5,5,0.5)]"
+                  key={button.label}
+                  href={button.href}
+                  aria-label={button.ariaLabel}
+                  className={`flex items-center justify-center gap-3 border-white font-ibm-plex-mono font-bold leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                    button.primary
+                      ? "min-h-16 border-2 bg-white px-6 py-4 text-xl text-ah-black hover:bg-ah-grey sm:min-w-64 md:min-h-20 md:min-w-72 md:text-2xl"
+                      : "min-h-11 self-start border bg-black/50 px-5 text-sm text-white sm:self-auto md:min-h-13.75 md:text-base"
                   }`}
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  {b.label}
-                  <img src={right} alt="" className="hidden h-6 w-6 md:block" />
+                  {button.label}
+                  <img src={right} alt="" className={`size-6 shrink-0 ${button.primary ? "brightness-0" : "hidden md:block"}`} />
                 </motion.a>
               ))}
             </div>

@@ -28,7 +28,7 @@ export default function Hero5() {
 
         <motion.a
           href="https://Harpen.in/after-hours"
-          className="flex items-center justify-center bg-[#eb1919] p-5 font-['IBM_Plex_Mono',ui-monospace,monospace] text-sm font-bold uppercase leading-[1.2] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eb1919]"
+          className="flex min-h-16 w-full items-center justify-center bg-ah-red px-6 py-4 text-center font-ibm-plex-mono text-xl font-bold uppercase leading-tight text-white hover:bg-[#c51616] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ah-black sm:w-auto sm:min-w-80 md:min-h-20 md:text-2xl"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
         >

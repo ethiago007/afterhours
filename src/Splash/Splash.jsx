@@ -125,12 +125,6 @@ export default function Splash({ sceneRef, mainReady, onInteract, onEnter, onRev
               Get into the hour
               <span className="splash__arrow" aria-hidden="true">↗</span>
             </button>
-            <a
-              href={`${assets}events/the-pilot-episode.html`}
-              className="mt-3 font-mono text-xs text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              The Pilot Episode · Akure event details
-            </a>
           </div>
         ) : (
           <div className="splash__hourglass" aria-hidden="true">

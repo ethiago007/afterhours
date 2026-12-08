@@ -92,19 +92,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  inline-size: clamp(7rem, calc(220 * 100cqi / 600), 100%);
-  min-block-size: max(2.375rem, calc(56 * 100cqi / 600));
+  inline-size: min(100%, 22rem);
+  min-block-size: clamp(4rem, 14cqi, 5rem);
+  padding: 0.75rem 1.25rem;
   margin-block-start: 4cqi;
   margin-inline: auto;
-  border: 1px solid rgb(255 255 255 / 42%);
+  border: 2px solid var(--color-ah-white);
   border-radius: 1px;
-  background: rgb(0 0 0 / 50%);
-  font: 700 clamp(0.625rem, calc(16 * 100cqi / 600), 1rem) / 1 var(--font-ibm-plex-mono);
+  background: var(--color-ah-white);
+  color: var(--color-ah-black);
+  font: 700 clamp(1.25rem, 5cqi, 1.5rem) / 1.2 var(--font-ibm-plex-mono);
   text-transform: uppercase;
 }
 
 .countdown__tickets[href]:hover {
-  background: rgb(0 0 0 / 65%);
+  background: var(--color-ah-black);
+  color: var(--color-ah-white);
 }
 
 .countdown__tickets:focus-visible {
