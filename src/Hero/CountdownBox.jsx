@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import "./CountdownBox.css";
 
-const EVENT_DATE = new Date("2026-12-19T20:00:00");
+const EVENT_DATE = new Date("2026-12-19T22:00:00+01:00");
 const GET_TICKETS_URL = "https://harpen.in/after-hours";
 
 function useCountdown(target) {

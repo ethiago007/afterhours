@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import right from "../assets/teeth.webp";
+import rightSmall from "../assets/teeth-800.webp";
 
 export default function Hero5() {
   return (
@@ -37,6 +38,8 @@ export default function Hero5() {
       <div className="h-[420px] md:h-auto">
         <img
           src={right}
+          srcSet={`${rightSmall} 800w, ${right} 1101w`}
+          sizes="(width < 48rem) 100vw, 29vw"
           loading="lazy"
           decoding="async"
           alt="Guest smiling in red sunglasses at an After Hours night"

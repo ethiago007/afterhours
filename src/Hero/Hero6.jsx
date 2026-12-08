@@ -79,6 +79,10 @@ export default function Hero6() {
           <img
             src={lifeHappens}
             alt="Life happens after dark"
+            width={871}
+            height={250}
+            loading="lazy"
+            decoding="async"
             className="h-auto w-full"
           />
         </h2>

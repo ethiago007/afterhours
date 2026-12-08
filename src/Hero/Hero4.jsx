@@ -4,11 +4,14 @@ import frequencyHeading from "../assets/Frequency.svg";
 import FEEL from "../assets/feel.webp";
 import UNFILTERED from "../assets/unfiltered.webp";
 import FIND from "../assets/find.webp";
+import feelSmall from "../assets/feel-800.webp";
+import unfilteredSmall from "../assets/unfiltered-800.webp";
+import findSmall from "../assets/find-800.webp";
 
 const cards = [
-  { src: FEEL },
-  { src: UNFILTERED },
-  { src: FIND },
+  { src: FEEL, small: feelSmall },
+  { src: UNFILTERED, small: unfilteredSmall },
+  { src: FIND, small: findSmall },
 ];
 
 export default function Hero4() {
@@ -23,6 +26,10 @@ export default function Hero4() {
               <img
                 src={frequencyHeading}
                 alt="Find your frequency"
+                width={399}
+                height={159}
+                loading="lazy"
+                decoding="async"
                 className="h-auto max-w-full"
               />
             </h2>
@@ -41,6 +48,8 @@ export default function Hero4() {
             >
               <img
                 src={card.src}
+                srcSet={`${card.small} 800w, ${card.src} 1126w`}
+                sizes="(width < 48rem) 77vw, (width < 80rem) 30vw, 376px"
                 loading="lazy"
                 decoding="async"
                 alt=""

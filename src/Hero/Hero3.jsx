@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import hourG from "../assets/Union.webp";
 import hero3ph from "../assets/hero3bg.webp";
+import hero3Small from "../assets/hero3bg-960.webp";
 import calendar from "../assets/bi_calendar2-date-fill.webp";
 import location from "../assets/boxicons_location-alt-filled.webp";
 import time from "../assets/famicons_time-sharp.webp";
@@ -20,7 +21,7 @@ const content = {
   details: [
     { icon: calendar, text: "19TH DEC. 2026" },
     { icon: location, text: "PALMS HOTEL, IJAPO ESTATE" },
-    { icon: time, text: "9PM TILL SUNRISE" },
+    { icon: time, text: "10PM TILL SUNRISE" },
   ],
 };
 
@@ -66,6 +67,8 @@ export default function Hero3() {
           <div className="h-112.5 overflow-hidden md:absolute md:inset-0 md:h-full">
             <motion.img
               src={hero3ph}
+              srcSet={`${hero3Small} 960w, ${hero3ph} 2000w`}
+              sizes="(width < 48rem) calc(100vw - 40px), (width < 80rem) calc(100vw - 100px), 1180px"
               loading="lazy"
               decoding="async"
               alt="Guests at an After Hours night in red-tinted sunglasses"

@@ -9,7 +9,7 @@ const assets = import.meta.env.BASE_URL;
 const SLIDES = [
   {
     id: "reason",
-    photo: "1.webp",
+    photo: "1",
     label: "The reason we exist",
     headline: "We were never\nmade to fit the",
     headlineLabel: "We were never made to fit the routine.",
@@ -17,7 +17,7 @@ const SLIDES = [
   },
   {
     id: "sound",
-    photo: "2.webp",
+    photo: "2",
     label: "The sound",
     headline: "Feel every .",
     headlineLabel: "Feel every frequency.",
@@ -26,7 +26,7 @@ const SLIDES = [
   },
   {
     id: "people",
-    photo: "3.webp",
+    photo: "3",
     label: "The people",
     headline: "Your people",
     headlineLabel: "Find your people",
@@ -35,7 +35,7 @@ const SLIDES = [
   },
   {
     id: "freedom",
-    photo: "4.webp",
+    photo: "4",
     label: "The freedom",
     headline: "Come as you",
     headlineLabel: "Come as you are",
@@ -43,12 +43,13 @@ const SLIDES = [
     description: "Express yourself. Own your energy. Leave the expectations outside.",
   },
 ];
-const MARQUEE_TEXT = "THE WORLD HAS ITS RULES, WE HAVE OUT RHYTHM";
+const MARQUEE_TEXT = "THE WORLD HAS ITS RULES, WE HAVE OUR RHYTHM";
 const AUTOPLAY_INTERVAL = 10000;
 const ARTWORK_DURATION = 0.7;
 const DRAG_START_DISTANCE = 8;
 const SWIPE_DISTANCE = 40;
 const TRACK_OFFSETS = Array.from({ length: SLIDES.length * 3 }, (_, i) => i - SLIDES.length);
+const carouselPhotoSizes = "(width < 48rem) 86vw, (width < 72rem) 43vw, 442px";
 
 function getSlideIndex(position) {
   return ((position % SLIDES.length) + SLIDES.length) % SLIDES.length;
@@ -185,6 +186,7 @@ export default function Hero2({ children, isRevealed = true }) {
               </span>
               <motion.img
                 src={`${assets}carousel/${slide.artwork.file}`}
+                loading="lazy"
                 decoding="async"
                 alt=""
                 width={slide.artwork.width}
@@ -237,7 +239,15 @@ export default function Hero2({ children, isRevealed = true }) {
                   disabled={!isPreview}
                   onClick={() => setPosition(slidePosition)}
                 >
-                  <img src={`${assets}carousel/${photo}`} decoding="async" alt="" className="story__carousel-image" />
+                  <img
+                    src={`${assets}carousel/${photo}.webp`}
+                    srcSet={`${assets}carousel/${photo}-768.webp 768w, ${assets}carousel/${photo}.webp 1200w`}
+                    sizes={carouselPhotoSizes}
+                    loading="lazy"
+                    decoding="async"
+                    alt=""
+                    className="story__carousel-image"
+                  />
                 </button>
               );
             })}
