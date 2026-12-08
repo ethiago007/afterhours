@@ -13,7 +13,7 @@
 }
 
 .countdown__hourglass {
-  --hourglass-image: url("/countdownlogo.png");
+  --hourglass-image: url("/countdownlogo.webp");
   --sand-color: #b01018;
   position: relative;
   display: block;

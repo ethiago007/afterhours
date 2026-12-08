@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
+import { fullscreenSizes, portraitMedia, splashPhoto } from "../fullscreenPhotos";
 import "./Splash.css";
 
 const assets = import.meta.env.BASE_URL;
@@ -13,9 +14,11 @@ function setScrollLocked(locked) {
   document.body.style.overflow = locked ? "hidden" : "";
 }
 
-export default function Splash({ onEnter, onReveal, onFinish }) {
+export default function Splash({ sceneRef, mainReady, onInteract, onEnter, onReveal, onFinish }) {
   const [hourglassDuration, setHourglassDuration] = useState(null);
+  const [hourglassFinished, setHourglassFinished] = useState(false);
   const isEntering = hourglassDuration !== null;
+  const isExiting = hourglassFinished && mainReady;
   const finish = useEffectEvent(() => onFinish?.());
 
   useEffect(() => {
@@ -32,15 +35,21 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
 
   useEffect(() => {
     if (hourglassDuration === null) return;
-
-    const timeout = window.setTimeout(() => {
-      setScrollLocked(false);
-      finish();
-    }, hourglassDuration + exitDurationMs);
+    const timeout = window.setTimeout(() => setHourglassFinished(true), hourglassDuration);
     return () => window.clearTimeout(timeout);
   }, [hourglassDuration]);
 
-  function enterSite() {
+  useEffect(() => {
+    if (!isExiting) return;
+    const timeout = window.setTimeout(() => {
+      setScrollLocked(false);
+      finish();
+    }, exitDurationMs);
+    return () => window.clearTimeout(timeout);
+  }, [isExiting]);
+
+  function enterSite(event) {
+    event.stopPropagation();
     window.scrollTo(0, 0);
     onEnter?.();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,7 +64,8 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
 
   return (
     <div
-      className={`splash splash--${isEntering ? "entering" : "idle"}`}
+      className={`splash${isEntering ? "" : " splash--idle"}${isExiting ? " splash--exiting" : ""}`}
+      onClick={isEntering ? undefined : onInteract}
       onAnimationStart={handleAnimationStart}
       style={{
         touchAction: "none",
@@ -68,16 +78,19 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
       <span className="sr-only" role="status">
         {isEntering && "Entering After Hours"}
       </span>
-      <div className="splash__scene">
-        <img
-          className="splash__background"
-          src={`${assets}splashpagebg-1920.webp`}
-          srcSet={`${assets}splashpagebg-1280.webp 1280w, ${assets}splashpagebg-1920.webp 1920w, ${assets}splashpagebg-2560.webp 2560w`}
-          sizes="100vw"
-          fetchPriority="high"
-          decoding="async"
-          alt=""
-        />
+      <div className="splash__scene" ref={sceneRef}>
+        <picture className="splash__backdrop">
+          <source media={portraitMedia} srcSet={splashPhoto.portraitSrcSet} sizes={fullscreenSizes} />
+          <img
+            className="splash__background"
+            src={splashPhoto.src}
+            srcSet={splashPhoto.srcSet}
+            sizes={fullscreenSizes}
+            fetchPriority="high"
+            decoding="async"
+            alt=""
+          />
+        </picture>
 
         {!isEntering ? (
           <div className="splash__content">
@@ -92,7 +105,16 @@ export default function Splash({ onEnter, onReveal, onFinish }) {
                 <span>we have</span>
               </span>{" "}
               <span className="splash__line">our</span>{" "}
-              <img className="splash__rhythm" src={`${assets}Rhythm..webp`} decoding="async" alt="Rhythm." />
+              <img
+                className="splash__rhythm"
+                src={`${assets}Rhythm..webp`}
+                srcSet={`${assets}Rhythm.-640.webp 640w, ${assets}Rhythm..webp 1675w`}
+                sizes="(max-aspect-ratio: 1/1) 67vw, min(44vw, 67vh)"
+                width={1675}
+                height={597}
+                decoding="async"
+                alt="Rhythm."
+              />
             </h1>
             <button
               className="splash__enter"

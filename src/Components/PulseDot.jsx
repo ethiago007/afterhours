@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const SIZES = {
   // Ring + dot sizes match the Figma badges
@@ -19,17 +20,20 @@ export default function PulseDot({
   duration = 2.8,
   className = "",
 }) {
+  const badgeRef = useRef(null);
+  const isInView = useInView(badgeRef);
   const reduceMotion = useReducedMotion();
   const s = SIZES[size];
   const t = TONES[tone];
 
   return (
     <span
+      ref={badgeRef}
       className={`relative flex shrink-0 items-center justify-center ${className}`}
       aria-hidden="true"
     >
       {/* Echo rings: expand outward and fade, staggered so one is always travelling */}
-      {!reduceMotion &&
+      {!reduceMotion && isInView &&
         Array.from({ length: echoes }).map((_, i) => (
           <motion.span
             key={i}

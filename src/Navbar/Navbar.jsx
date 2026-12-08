@@ -30,8 +30,8 @@ export default function Navbar() {
     <nav className="navbar" aria-label="Main navigation" onKeyDown={handleKeyDown}>
       <a className="navbar__brand" href="#home" onClick={closeMenu}>
         <picture>
-          <source media="(width < 64rem)" srcSet={`${assets}mobilelogo.png`} width={27} height={91} />
-          <img className="navbar__logo" src={`${assets}logo.png`} alt="After Hours" width={546} height={117} />
+          <source media="(width < 64rem)" srcSet={`${assets}mobilelogo.webp`} width={27} height={91} />
+          <img className="navbar__logo" src={`${assets}logo.webp`} alt="After Hours" width={546} height={117} decoding="async" />
         </picture>
       </a>
 

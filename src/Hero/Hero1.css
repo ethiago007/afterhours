@@ -10,9 +10,13 @@
   text-align: center;
 }
 
+.experience__backdrop,
 .experience__photo {
   position: absolute;
   inset: 0;
+}
+
+.experience__photo {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
